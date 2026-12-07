@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>المافيا فقهوة · Qahwa</title>
+<meta name="description" content="أجي تلعب المافيا معايا فقهوة — Viens jouer à la Mafia avec moi dans Qahwa.">
+<meta property="og:title" content="أجي تلعب المافيا معايا فقهوة 🕵️">
+<meta property="og:description" content="الحاج إبراهيم كيسيّر اللعبة · Rejoins ma table dans Qahwa">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#140d0b">
+<meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:radial-gradient(120% 80% at 50% 0%,#3a1418 0%,#140d0b 60%);color:#f3e6cf;display:flex;align-items:center;justify-content:center;padding:24px}
+.carte{width:100%;max-width:380px;text-align:center;border:1px solid #6b4a2a;border-radius:22px;padding:30px 22px 24px;background:rgba(20,13,11,.72);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.sur{font-size:13px;letter-spacing:.08em;color:#c9a46a}
+h1{font-size:44px;line-height:1.1;margin:6px 0 2px;color:#e8c27a}
+.sous{font-size:15px;color:#d9c8ad;margin-bottom:22px}
+.code{display:inline-flex;gap:10px;align-items:center;border:1px dashed #c9a46a;border-radius:14px;padding:10px 16px;margin:4px 0 22px;font-size:26px;font-weight:700;letter-spacing:.18em;direction:ltr;cursor:pointer;background:none;color:#f3e6cf}
+.code small{font-size:11px;letter-spacing:0;font-weight:400;color:#c9a46a}
+a.b{display:block;text-decoration:none;border-radius:14px;padding:15px;font-weight:700;font-size:16px;margin-top:10px}
+.or{background:#e8c27a;color:#1c120c}
+.nu{border:1px solid #6b4a2a;color:#f3e6cf}
+.aide{font-size:13px;color:#b9a68a;margin-top:18px;line-height:1.6}
+.fr{direction:ltr;font-size:12px;color:#9c8a70;margin-top:10px}
+</style>
+</head>
+<body>
+<main class="carte">
+  <p class="sur">QAHWA · قهوة</p>
+  <h1>المافيا</h1>
+  <p class="sous">صاحبك كيتسناك فالطبلة ديالو 🕵️</p>
+  <button class="code" id="code" type="button" aria-label="copier le code"><span id="c">—</span><small>كوبي</small></button>
+  <a class="b or" id="ouvrir" href="#">دخل للطبلة فقهوة</a>
+  <a class="b nu" id="store" href="https://play.google.com/store/apps/details?id=com.yamano.qahwa">ما عنديش قهوة؟ نزّلها فابور</a>
+  <p class="aide">إلا ما تحلاتش: حل قهوة ← المافيا ← <b>دخل بالكود</b> وكتب الكود</p>
+  <p class="fr">Ouvre Qahwa → Mafia → Rejoindre avec un code · Open Qahwa → Mafia → Join with a code</p>
+</main>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), c = (q.get('c') || '').replace(/[^-_A-Za-z0-9]/g, '').slice(0, 40);
+  var ua = navigator.userAgent || '', android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
+  var PLAY = 'https://play.google.com/store/apps/details?id=com.yamano.qahwa', APPLE = 'https://apps.apple.com/app/id6825792003';
+  var store = document.getElementById('store'), ouvrir = document.getElementById('ouvrir');
+  if (ios) store.href = APPLE;
+  document.getElementById('c').textContent = c || '—';
+  var lien = c ? 'qahwa://mafia/' + c : 'qahwa://mafia';
+  if (android) lien = 'intent://mafia/' + c + '#Intent;scheme=qahwa;package=com.yamano.qahwa;S.browser_fallback_url=' + encodeURIComponent(PLAY) + ';end';
+  ouvrir.href = lien;
+  document.getElementById('code').onclick = function () {
+    try { navigator.clipboard.writeText(c); this.querySelector('small').textContent = 'تكوبيا ✓'; } catch (e) {}
+  };
+  if (c && (android || ios)) setTimeout(function () { location.href = lien; }, 350);
+})();
+</script>
+</body>
+</html>
